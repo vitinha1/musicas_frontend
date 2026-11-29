@@ -4,30 +4,42 @@ const urlBackend = "http://localhost:3000"
 const listaMusicas = document.getElementById("listaMusicas")
 
 async function buscarMusicas() {
-    const resposta = await fetch(urlBackend)
-    const musicas = await resposta.json()
+    try {
+        const resposta = await fetch(urlBackend)
+        const musicas = await resposta.json()
 
-    musicas.forEach((musica) => {
-        listaMusicas.innerHTML += `
-            <article class="musica">
-                <h2>${musica.titulo}</h2>
+        listaMusicas.innerHTML = ""
 
-                <p class="artista">${musica.artista}</p>
+        if (musicas.length === 0) {
+            listaMusicas.innerHTML = "<p>Nenhuma música cadastrada ainda.</p>"
+            return
+        }
 
-                <p class="detalhes">
-                    ${musica.genero} | ${musica.ano} | ${musica.duracao} min
-                </p>
+        musicas.forEach((musica) => {
+            listaMusicas.innerHTML += `
+                <article class="musica">
+                    <h2>${musica.titulo}</h2>
 
-                <div class="acoes">
-                    <a class="editar" href="editar.html?id=${musica.id}">
-                        Editar
-                    </a>
+                    <p class="artista">${musica.artista}</p>
 
-                    <button class="apagar">Apagar</button>
-                </div>
-            </article>
-        `
-    })
+                    <p class="detalhes">
+                        ${musica.genero} | ${musica.ano} | ${musica.duracao} min
+                    </p>
+
+                    <div class="acoes">
+                        <a class="editar" href="editar.html?id=${musica.id}">
+                            Editar
+                        </a>
+
+                        <button class="apagar">Apagar</button>
+                    </div>
+                </article>
+            `
+        })
+    } catch (erro) {
+        listaMusicas.innerHTML = "<p>Não foi possível carregar as músicas.</p>"
+        console.log(erro)
+    }
 }
 
 buscarMusicas()

@@ -313,3 +313,26 @@ main section:last-child > p:last-child {
     }
 }
 
+/* CAMPOS DE ANO E DURAÇÃO */
+
+input[type="number"] {
+    appearance: textfield;
+    -moz-appearance: textfield;
+}
+
+input[type="number"]::-webkit-inner-spin-button,
+input[type="number"]::-webkit-outer-spin-button {
+    -webkit-appearance: none;
+    margin: 0;
+}
+
+input[type="date"] {
+    color-scheme: dark;
+    cursor: pointer;
+}
+
+input[type="date"]::-webkit-calendar-picker-indicator {
+    cursor: pointer;
+    filter: invert(85%) sepia(15%) saturate(500%);
+    opacity: 0.9;
+}

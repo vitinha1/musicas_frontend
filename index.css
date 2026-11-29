@@ -5,11 +5,18 @@
     box-sizing: border-box;
 }
 
+html {
+    scroll-behavior: smooth;
+}
+
 body {
     min-height: 100vh;
-    background: #B7C7E2;
+    background:
+        radial-gradient(circle at 85% 15%, #E8EDF680, transparent 28%),
+        #B7C7E2;
     color: #193456;
     font-family: 'DM Sans', sans-serif;
+    overflow-x: hidden;
 }
 
 /* CABEÇALHO */
@@ -20,12 +27,21 @@ header {
     align-items: center;
     justify-content: space-between;
     border-bottom: 1px solid #19345620;
+    position: relative;
+    z-index: 2;
+    animation: aparecer 0.8s ease both;
 }
 
 header h1 {
     font-family: 'Outfit', sans-serif;
     font-size: 28px;
     font-weight: 800;
+    letter-spacing: -1px;
+}
+
+header h1::after {
+    content: ".";
+    color: #607FA8;
 }
 
 header a {
@@ -57,46 +73,74 @@ main {
     align-items: center;
 }
 
+/* APRESENTAÇÃO E BOAS-VINDAS */
+
 #listaMusicas {
     display: flex;
     flex-direction: column;
     gap: 25px;
     position: relative;
+    min-width: 0;
 }
 
 #listaMusicas::before {
-    content: "MY PERSONAL SOUNDTRACK";
+    content: "BEM-VINDO AO SEU UNIVERSO MUSICAL";
     display: block;
     font-size: 10px;
     font-weight: 800;
     letter-spacing: 4px;
-    margin-bottom: 5px;
+    color: #536B8D;
+    margin-bottom: 3px;
+    animation: aparecer 0.8s ease both;
 }
 
 #listaMusicas::after {
-    content: "Uma coleção de músicas, histórias e sentimentos.";
+    content: "Cada música guarda uma lembrança. Aqui, todas as suas histórias encontram um lugar.";
     display: block;
-    font-size: 13px;
+    font-family: 'Outfit', sans-serif;
+    font-size: 17px;
+    line-height: 1.7;
     color: #405779;
-    margin-top: -15px;
+    margin-top: 0;
+    max-width: 480px;
 }
 
 /* CARD MUSICAL */
 
 .musica {
-    background: #193456;
+    background: linear-gradient(135deg, #193456, #263F60);
     color: white;
     padding: 35px;
     border-radius: 20px;
     position: relative;
     overflow: hidden;
     box-shadow: 0 18px 35px #19345630;
-    transition: 0.3s;
+    transition: 0.35s ease;
+    animation: subir 0.65s ease both;
+}
+
+.musica:nth-of-type(2) {
+    animation-delay: 0.1s;
+}
+
+.musica:nth-of-type(3) {
+    animation-delay: 0.2s;
 }
 
 .musica:hover {
-    transform: translateY(-6px);
-    box-shadow: 0 22px 40px #19345645;
+    transform: translateY(-7px);
+    box-shadow: 0 25px 45px #19345645;
+}
+
+.musica::before {
+    content: "";
+    position: absolute;
+    width: 130px;
+    height: 130px;
+    border: 1px solid #B7C7E225;
+    border-radius: 50%;
+    right: -35px;
+    bottom: -65px;
 }
 
 .musica::after {
@@ -132,6 +176,7 @@ main {
     margin-top: 17px;
     position: relative;
     z-index: 1;
+    letter-spacing: 0.5px;
 }
 
 /* AÇÕES */
@@ -179,7 +224,7 @@ main {
     transform: translateY(-3px);
 }
 
-/* DECORAÇÃO DO DISCO */
+/* DISCO DE VINIL */
 
 main::after {
     content: "♫";
@@ -197,7 +242,9 @@ main::after {
         );
 
     border: 12px solid #304D73;
-    box-shadow: 0 20px 40px #19345645;
+    box-shadow:
+        0 20px 40px #19345645,
+        0 0 0 15px #1934560A;
 
     display: grid;
     place-items: center;
@@ -206,7 +253,10 @@ main::after {
     font-size: 55px;
 
     animation: girar 15s linear infinite;
+    justify-self: center;
 }
+
+/* ANIMAÇÕES */
 
 @keyframes girar {
     from {
@@ -215,6 +265,30 @@ main::after {
 
     to {
         transform: rotate(360deg);
+    }
+}
+
+@keyframes aparecer {
+    from {
+        opacity: 0;
+        transform: translateY(15px);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+@keyframes subir {
+    from {
+        opacity: 0;
+        transform: translateY(20px);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0);
     }
 }
 
@@ -251,6 +325,16 @@ main::after {
     main {
         width: 90%;
         margin: 45px auto;
+        gap: 40px;
+    }
+
+    #listaMusicas::before {
+        font-size: 9px;
+        letter-spacing: 2px;
+    }
+
+    #listaMusicas::after {
+        font-size: 14px;
     }
 
     .musica {
@@ -262,6 +346,164 @@ main::after {
     }
 
     main::after {
+        width: 190px;
+        height: 190px;
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    *,
+    *::before,
+    *::after {
+        animation-duration: 0.01ms !important;
+        animation-iteration-count: 1 !important;
+        scroll-behavior: auto !important;
+        transition-duration: 0.01ms !important;
+    }
+}
+
+
+/* DISCO DE VINIL DA APRESENTAÇÃO */
+
+.boas-vindas {
+    grid-column: 1 / -1;
+    display: grid;
+    grid-template-columns: 1.2fr 0.8fr;
+    align-items: center;
+    gap: 50px;
+    min-height: 380px;
+    padding: 45px;
+    background: #E8EDF6;
+    border-radius: 25px;
+    box-shadow: 0 18px 40px #19345618;
+}
+
+.texto-boas-vindas .etiqueta,
+.biblioteca > .etiqueta {
+    font-size: 10px;
+    font-weight: 800;
+    letter-spacing: 3px;
+    color: #536B8D;
+    margin-bottom: 18px;
+}
+
+.texto-boas-vindas h2 {
+    font-family: 'Outfit', sans-serif;
+    font-size: clamp(32px, 4vw, 48px);
+    line-height: 1.1;
+    margin-bottom: 20px;
+}
+
+.texto-boas-vindas h2 span {
+    display: block;
+    color: #607FA8;
+}
+
+.texto-boas-vindas > p:not(.etiqueta) {
+    max-width: 430px;
+    color: #405779;
+    font-size: 14px;
+    line-height: 1.8;
+}
+
+.explorar {
+    display: inline-block;
+    margin-top: 25px;
+    padding: 13px 22px;
+    background: #193456;
+    color: #B7C7E2;
+    text-decoration: none;
+    border-radius: 25px;
+    font-size: 12px;
+    font-weight: 700;
+    transition: 0.3s;
+}
+
+.explorar:hover {
+    background: #304D73;
+    transform: translateY(-3px);
+}
+
+.disco {
+    width: 260px;
+    height: 260px;
+    border-radius: 50%;
+    margin: auto;
+    background:
+        radial-gradient(circle, #B7C7E2 0 8%, #304D73 8.5% 13%, transparent 13.5%),
+        repeating-radial-gradient(
+            circle,
+            #101e32 0px,
+            #101e32 2px,
+            #263e5e 3px,
+            #263e5e 5px
+        );
+    border: 10px solid #304D73;
+    box-shadow: 0 20px 35px #19345645;
+    display: grid;
+    place-items: center;
+    animation: girar 15s linear infinite;
+}
+
+.disco-centro {
+    width: 65px;
+    height: 65px;
+    border-radius: 50%;
+    background: #B7C7E2;
+    color: #193456;
+    display: grid;
+    place-items: center;
+    font-size: 30px;
+    border: 5px solid #304D73;
+}
+
+.biblioteca {
+    grid-column: 1 / -1;
+    margin-top: 25px;
+}
+
+.biblioteca h2 {
+    font-family: 'Outfit', sans-serif;
+    font-size: 35px;
+    margin-bottom: 30px;
+}
+
+.biblioteca h2 span {
+    color: #607FA8;
+}
+
+#listaMusicas::before,
+#listaMusicas::after {
+    display: none;
+}
+
+@media (max-width: 850px) {
+    .boas-vindas {
+        grid-template-columns: 1fr;
+        text-align: center;
+        gap: 35px;
+    }
+
+    .texto-boas-vindas > p:not(.etiqueta) {
+        margin: auto;
+    }
+
+    .disco {
+        width: 220px;
+        height: 220px;
+    }
+}
+
+@media (max-width: 550px) {
+    .boas-vindas {
+        padding: 30px 20px;
+    }
+
+    .texto-boas-vindas h2 {
+        font-size: 32px;
+    }
+
+    .disco {
         width: 190px;
         height: 190px;
     }
