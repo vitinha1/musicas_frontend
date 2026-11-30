@@ -1,4 +1,4 @@
-const urlBackend = "http://localhost:3000"
+const urlBackend = "https://musicas-backend-pi.vercel.app/"
 
 alert("O arquivo editar.js está funcionando!")
 
