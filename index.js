@@ -6,6 +6,10 @@ async function buscarMusicas() {
     const resposta = await fetch(urlBackend)
     const musicas = await resposta.json()
 
+    console.log(musicas)
+
+    listaMusicas.innerHTML = ""
+
     musicas.forEach((musica) => {
         listaMusicas.innerHTML += `
             <article class="musica">
